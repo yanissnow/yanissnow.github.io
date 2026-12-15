@@ -1,0 +1,38 @@
+# SnowCorp Linux Support Lab
+
+**Project report · December 2026**
+
+## Objective
+
+Build an application support environment on Ubuntu Server and show how a support technician isolates a reported issue, corrects it, and verifies the original request. SnowCorp is a fictional organization. The three tickets are controlled lab scenarios with synthetic data.
+
+## Environment and verification
+
+| Component | Verified setup |
+|---|---|
+| Virtual machine | LNX01 in VirtualBox 7.2.20 on Kali Linux |
+| Resources | 2 vCPUs, 4 GB RAM, 30 GB virtual disk |
+| Guest | Ubuntu Server 24.04.5 LTS, hostname `lnx01` |
+| Guest network | VirtualBox NAT. Interface `enp0s3` had IPv4 `[lab address masked]`. |
+| Services | Python demo API and Nginx managed with Docker Compose |
+| Request path | curl → Nginx at `127.0.0.1:8080` → API at `api:8000` |
+| Baseline | `GET /health` returned HTTP 200 with `{"status": "ok"}`. Both services logged the request. |
+| Recovery points | `01-Clean-Ubuntu-Install` and `02-App-Baseline-Verified` |
+
+## Support cases
+
+| Ticket | Symptom | Diagnosis and resolution | Verification |
+|---|---|---|---|
+| SC-LNX-001 | The health request by hostname could not resolve. | A direct IP request worked. Added the lab alias to the guest's local hosts file. | The original hostname request returned HTTP 200. |
+| SC-LNX-002 | Nginx returned 502 Bad Gateway. | Nginx logged connection refused on port 8001 while the API listened on 8000. Corrected the proxy destination and recreated Nginx. | The original request through port 8080 returned HTTP 200. |
+| SC-LNX-003 | The API rejected an empty ticket request with HTTP 400. | The response identified a missing `subject`. Supplied a non-empty subject and resubmitted. | The same route returned HTTP 200 with `status: accepted`. |
+
+## Deployment recovery
+
+The initial transfer into the guest corrupted the Python source. The API container exited with a syntax error, which prevented Nginx from reaching it. I re-transferred the source through a VirtualBox disc image, compared all three files against their SHA-256 checksums, and recreated the containers. The health check and both access logs confirmed recovery before the baseline snapshot was taken.
+
+## Project evidence
+
+Case study and downloadable app guide: https://yanissnow.github.io/projects/snowcorp-linux/
+
+Screenshots, the public before-and-after walkthrough, and source downloads: https://yanissnow.github.io/projects/snowcorp-linux/evidence/

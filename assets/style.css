@@ -7,13 +7,3 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 
 #snowcorp-linux { margin-top: 24px; scroll-margin-top: 96px; }
-.linux-cases { width: 100%; margin: 0 0 20px; }
-.linux-cases > div { border-top: 1px solid var(--line); padding: 10px 0; }
-.linux-cases dt { font-size: 13px; font-weight: 650; }
-.linux-cases dd { margin: 3px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
-.project-visual.linux-project-visual { justify-content: center; min-height: 0; padding: 25px; }
-.linux-walkthrough { margin: 0; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 9px 9px; overflow: hidden; background: var(--white); }
-.linux-walkthrough img { display: block; width: 100%; height: auto; background: #101822; }
-.linux-walkthrough figcaption { padding: 12px 14px; color: var(--muted); font-size: 12px; line-height: 1.55; }
-.linux-retest { border-top: 1px solid var(--line); }
-.linux-retest summary { padding: 10px 14px; cursor: pointer; color: var(--ink); font-size: 13px; font-weight: 600; }

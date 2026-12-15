@@ -1,0 +1,9 @@
+# SnowCorp Linux Support Lab
+
+I built an Ubuntu Server 24.04 LTS virtual machine and deployed a small Python API behind Nginx using Docker Compose. I verified the local health endpoint, checked access logs from both services, and captured VirtualBox snapshots of the clean installation and the working application.
+
+I worked three simulated support tickets. A hostname lookup failed while the direct IP worked, so I added the local hostname mapping and verified the original URL. Nginx returned 502 when the proxy pointed to the wrong upstream port. I used the error log and the API startup log to identify the mismatch, restored the correct port, and confirmed HTTP 200. A request with a missing JSON field returned 400, and I used the response to submit a corrected request that passed validation.
+
+The project includes ticket write-ups, screenshots, a recorded 502 walkthrough, and the Compose configuration and source code needed to reproduce the lab.
+
+**Tools** Ubuntu Server, Kali Linux, VirtualBox, Docker Compose, Nginx, Python, curl, SHA-256

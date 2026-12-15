@@ -1,0 +1,24 @@
+# SC-LNX-003 · API rejects a request with a missing subject
+
+**Status** Resolved on December 15, 2026
+**Environment** SnowCorp Linux Support Lab, LNX01
+
+## Reported issue and impact
+
+A client submitted an empty JSON object to `POST /tickets` at `http://support.snowcorp.test:8080/tickets`. The API rejected the request with `HTTP/1.1 400 Bad Request` and `{"error": "subject is required"}`.
+
+## Diagnosis
+
+The response identified the missing `subject` field. The submitted JSON was an object with no fields. The API requires a subject containing at least one non-whitespace character.
+
+## Resolution and verification
+
+Resubmitted to the same endpoint with `{"subject":"Demo request"}`. The API returned `HTTP/1.1 200 OK` with `{"status": "accepted", "subject": "Demo request"}`. The response confirms that the corrected request passed demo validation.
+
+## Customer update
+
+Please provide a non-empty `subject` in the JSON body. For example, `{"subject":"VPN access request"}` is a valid demo request.
+
+## Evidence
+
+One terminal capture shows both the rejection and the accepted retest. The captured curl commands use the header name `Consent-Type`. The reproduction commands in the app guide use `Content-Type: application/json`.

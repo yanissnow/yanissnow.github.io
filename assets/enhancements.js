@@ -30,7 +30,8 @@
     {label:'Home',hint:'Portfolio',href:root+'index.html'},
     {label:'About Yanis',hint:'About',href:root+'index.html#about'},
     {label:'SnowCorp case study',hint:'Project',href:root+'projects/snowcorp/'},
-    {label:'SnowCorp Linux Support Lab',hint:'Project · Ubuntu and Docker',href:root+'index.html#snowcorp-linux'},
+    {label:'SnowCorp Linux Support Lab',hint:'Case study · Ubuntu and Docker',href:root+'projects/snowcorp-linux/'},
+    {label:'Explore Linux lab evidence',hint:'Screenshots and files',href:root+'projects/snowcorp-linux/evidence/'},
     {label:'Explore all project evidence',hint:'139 screenshots',href:root+'projects/snowcorp/evidence/'},
     {label:'Watch the lab recordings',hint:'9 videos',href:root+'projects/snowcorp/evidence/?kind=video'},
     {label:'Read the project documents',hint:'Reports & CSV files',href:root+'projects/snowcorp/evidence/?kind=document'},
@@ -60,17 +61,19 @@
   });
 
   const readButtons=[...document.querySelectorAll('[data-mark-read]')];
-  const savedReading=readStore('yanis-snowcorp-reading',[]);
+  const readingKey=document.body.dataset.readingKey||'yanis-snowcorp-reading';
+  const sessionIds=new Set(readButtons.map(button=>button.dataset.markRead));
+  const savedReading=readStore(readingKey,[]);
   const readSet=new Set((Array.isArray(savedReading)?savedReading:[]).map(String));
   function renderReading(){
     readButtons.forEach(b=>{const yes=readSet.has(b.dataset.markRead);b.setAttribute('aria-pressed',String(yes));b.textContent=yes?'✓ Read':'Mark as read';});
-    const n=[...readSet].filter(x=>/^([1-9]|10)$/.test(x)).length;
-    const count=document.getElementById('reading-count');if(count)count.textContent=n+' / 10';
-    const bar=document.getElementById('reading-bar');if(bar){bar.style.width=(n*10)+'%';bar.parentElement.setAttribute('aria-valuenow',String(n));}
+    const n=[...readSet].filter(x=>sessionIds.has(x)).length;
+    const count=document.getElementById('reading-count');if(count)count.textContent=n+' / '+sessionIds.size;
+    const bar=document.getElementById('reading-bar');if(bar){bar.style.width=(sessionIds.size?n/sessionIds.size*100:0)+'%';bar.parentElement.setAttribute('aria-valuenow',String(n));}
     document.querySelectorAll('[data-session-target]').forEach(a=>a.classList.toggle('is-read',readSet.has(a.dataset.sessionTarget.replace('session-',''))));
   }
-  readButtons.forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.markRead;if(readSet.has(n))readSet.delete(n);else readSet.add(n);saveStore('yanis-snowcorp-reading',[...readSet]);renderReading();if(readSet.size===10)notify('All ten sessions explored. Thanks for following the work.');}));
-  document.querySelector('[data-reset-reading]')?.addEventListener('click',()=>{readSet.clear();saveStore('yanis-snowcorp-reading',[]);renderReading();notify('Reading progress reset.');});renderReading();
+  readButtons.forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.markRead;if(readSet.has(n))readSet.delete(n);else readSet.add(n);saveStore(readingKey,[...readSet]);renderReading();if([...sessionIds].every(id=>readSet.has(id)))notify('All sessions explored. Thanks for following the work.');}));
+  document.querySelector('[data-reset-reading]')?.addEventListener('click',()=>{readSet.clear();saveStore(readingKey,[]);renderReading();notify('Reading progress reset.');});renderReading();
 
   const items=[...document.querySelectorAll('[data-archive-item]')];
   const search=document.getElementById('evidence-search');const sessionFilter=document.getElementById('evidence-session');

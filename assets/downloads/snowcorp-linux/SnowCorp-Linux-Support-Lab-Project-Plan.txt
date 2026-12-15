@@ -1,0 +1,124 @@
+SnowCorp Linux Support Lab — Project Plan
+Version 1.0
+Updated: December 15, 2026
+
+GOAL
+Build an Ubuntu application support lab for the fictional company SnowCorp.
+Demonstrate how to triage, diagnose, resolve, verify, and communicate incidents
+that a remote technical support or application support team might receive.
+
+PLANNED ENVIRONMENT
+Working environment: Kali Linux, x86_64. systemd-detect-virt returned none.
+Hypervisor: Oracle VirtualBox 7.2.20_Debianr175154.
+New VM: LNX01 in VirtualBox. Ubuntu hostname: lnx01.
+Guest OS: Ubuntu Server 24.04 LTS. Match the installer to the host architecture.
+Starting resources: 2 virtual CPUs, 4 GB RAM, 30 GB dynamically allocated disk.
+Network: VirtualBox NAT for updates. Run the first service tests inside the VM.
+Application: A small demo API behind Nginx, deployed with Docker Compose.
+Use synthetic data and keep the service inside the local lab.
+
+PLANNED SUPPORT TICKETS
+
+SC-LNX-001 — Client cannot resolve the lab hostname
+Capture the resolution failure. Check whether the service still responds at
+its known local address. Correct the lab hostname configuration and verify
+the same request succeeds by name.
+
+SC-LNX-002 — Nginx returns HTTP 502
+Use a controlled upstream port mismatch. Compare the Nginx error log with the
+app's listening port, correct the proxy configuration, and verify the same
+request returns HTTP 200. Use this case for the final demonstration.
+
+SC-LNX-003 — API rejects a request with HTTP 400
+Send a demo request with a required field missing. Use curl and the response
+body to identify the problem. Send a corrected request and verify HTTP 200.
+Write a customer-facing reply with a working example.
+
+SESSION PLAN
+
+1. Prepare the lab
+   Organize the project folders, verify the Ubuntu ISO, and configure LNX01.
+   Verify that LNX01 boots to the Ubuntu installer.
+
+2. Install Ubuntu Server
+   Complete the installation, then verify login and hostname after reboot.
+   Take snapshot 01-Clean-Ubuntu-Install.
+
+3. Deploy the app and capture a working baseline
+   Apply guest updates, install Docker Compose, and deploy Nginx and the demo
+   API. Capture a successful health check and usable service logs. Take
+   snapshot 02-App-Baseline-Verified.
+
+4. Run and document the support cases
+   Work one case at a time. Record the reported symptom, impact, reproduction,
+   evidence, root cause, fix, final retest, and a short update for the user.
+   Confirm the baseline is healthy again before starting the next case.
+
+5. Prepare and package the portfolio materials
+   Review the tickets, write a short final report and CV project description,
+   and record the 502 walkthrough. Prepare a portfolio write-up with the
+   lab setup and relevant evidence. Verify all six folders in the final ZIP.
+
+EVIDENCE AND JOURNAL
+Record each session's completed actions, actual results, problems and fixes,
+evidence, snapshot, and next task. Update project status only after the
+relevant checks pass. Use short log excerpts in portfolio materials.
+
+At each evidence checkpoint, say when to capture the proof, what must be
+visible, and when to send it in the project chat. The user sends the original
+uploads. During final packaging, assign the final filenames and organize the
+received evidence in the ZIP.
+
+- Session 2: Before shutdown, send a screenshot showing the hostname, OS
+  release, and network interface. After taking the snapshot, send a screenshot
+  showing its name in VirtualBox Manager.
+- Session 3: Send the HTTP health check and relevant service logs when the app
+  works, then capture the app baseline snapshot in VirtualBox Manager.
+- Session 4: Capture the symptom before each fix, the evidence used to diagnose
+  it, and the result of repeating the same test after the fix. Send the
+  screenshots or terminal output for each ticket as it is completed.
+- Session 5: Record and send the Nginx 502 walkthrough showing the error,
+  diagnosis, fix, and successful HTTP 200 retest. Review the recording and
+  other evidence before building the final ZIP.
+
+SUGGESTED LOCAL FOLDERS
+01-Planning       Project plan and work journal
+02-Screenshots    Numbered screenshots and terminal output
+03-Videos         Demonstration recording
+04-Tickets        Support case write-ups
+05-App            Compose file, proxy config, and demo app
+06-Final-Report   Report, portfolio draft, and CV description
+
+COMPLETION CRITERIA
+- The lab can be started from the documented setup and the health check passes.
+- All three simulated tickets include evidence of the symptom and the retest.
+- The 502 demonstration shows the diagnosis and successful verification.
+- The final report, portfolio draft, and CV description match the tested work.
+
+CURRENT STATUS
+Session 1 is complete. The project folders and planning documents are in
+place, the Ubuntu Server 24.04.5 AMD64 ISO checksum was verified, and LNX01
+booted to the Ubuntu installer. Session 2 is complete. LNX01 booted into
+Ubuntu 24.04.5 LTS with hostname lnx01 and an IPv4 address on enp0s3. The
+01-Clean-Ubuntu-Install snapshot was verified with the VM powered off.
+Session 3 is complete. Docker and Compose are installed on LNX01. The
+Python API and Nginx ran in Compose, the local health check returned HTTP
+200, and both services logged the request. The 02-App-Baseline-Verified
+snapshot was verified. Session 4 is complete. All three tickets have before and
+after evidence and verified retests. Session 5 is complete. The edited
+SC-LNX-002 walkthrough shows the 502 response, upstream correction, and
+HTTP 200 retest. The final ZIP contains all six project folders.
+
+FINAL ZIP
+Assemble and deliver one archive after the project is complete. It will
+contain all six project folders:
+  01-Planning       Dated project plan and work journal
+  02-Screenshots    Verified, numbered screenshots and supporting logs
+  03-Videos         Reviewed lab demonstration recording
+  04-Tickets        Three verified support case write-ups
+  05-App            Final app, Compose file, and Nginx configuration
+  06-Final-Report   Final report, portfolio write-up, and CV description
+
+Collect evidence during each step and update the project records as the lab
+progresses. Before delivery, review the contents of all six folders and
+check that the ZIP extracts successfully with the expected filenames.

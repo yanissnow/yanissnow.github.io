@@ -1,0 +1,25 @@
+# SC-LNX-002 · Nginx returns HTTP 502
+
+**Status** Resolved on December 15, 2026
+**Environment** SnowCorp Linux Support Lab, LNX01
+
+## Reported issue and impact
+
+The client reached Nginx at `http://support.snowcorp.test:8080/health` and received `HTTP/1.1 502 Bad Gateway`. Requests through the proxy failed while its test configuration pointed at the wrong API port.
+
+## Diagnosis
+
+Nginx logged `connect() failed (111: Connection refused) while connecting to upstream` for a request to upstream port `8001`. The API startup log reported port `8000`. The proxy's `proxy_pass` directive was set to `http://api:8001`, which confirmed the simulated configuration mismatch.
+
+## Resolution and verification
+
+Restored `proxy_pass http://api:8000;` in `nginx.conf` and recreated the Nginx container using Docker Compose. Repeated the original request through port `8080`. Nginx returned `HTTP/1.1 200 OK` with `{"status": "ok"}`.
+
+## Customer update
+
+I corrected the proxy's connection to the API and verified that the health URL is responding successfully again. The original URL remains available at `http://support.snowcorp.test:8080/health`.
+
+## Evidence
+
+- Original HTTP 502 and the upstream connection refusal on port 8001.
+- Corrected port in the Nginx configuration and an HTTP 200 retest at the original URL.

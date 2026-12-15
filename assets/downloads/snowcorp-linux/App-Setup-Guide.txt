@@ -1,0 +1,42 @@
+# Run the SnowCorp demo
+
+Run the demo on an Ubuntu Server 24.04 VM with a local terminal. Docker Engine, Docker Compose v2, and curl are required. From the directory containing `compose.yaml`, use:
+
+```bash
+sudo apt update
+sudo apt install docker.io docker-compose-v2 curl
+sudo systemctl enable --now docker
+sudo docker compose config --quiet
+sudo docker compose up -d
+```
+
+## Check the deployment
+
+```bash
+sudo docker compose ps
+curl -i http://127.0.0.1:8080/health
+sudo docker compose logs --tail=10 api nginx
+```
+
+The health request returns HTTP 200 and `{"status": "ok"}`. Run these checks from inside the VM. Nginx publishes port 8080 on the VM's loopback address and forwards to the API on port 8000 on the Compose network.
+
+## Test the request validation
+
+```bash
+ticket_url=http://127.0.0.1:8080/tickets
+curl -i -H 'Content-Type: application/json' -d '{}' "$ticket_url"
+curl -i -H 'Content-Type: application/json' -d '{"subject":"Demo request"}' "$ticket_url"
+```
+
+The first request returns HTTP 400 with `subject is required`. The corrected request returns HTTP 200 with `status: accepted`. The API accepts synthetic request data in memory and returns a validation response.
+
+## Inspect the proxy configuration
+
+```bash
+grep proxy_pass nginx.conf
+sudo docker compose logs --tail=10 nginx
+```
+
+The working configuration is `proxy_pass http://api:8000;`. After editing the bind-mounted configuration, recreate the proxy with `sudo docker compose up -d --no-deps --force-recreate nginx`.
+
+The recorded lab used Docker 29.1.3, Compose 2.40.3, and Nginx 1.30.9. The Compose file uses the original image tags from the lab, so fresh pulls may resolve to newer patch versions.

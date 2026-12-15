@@ -1,0 +1,6 @@
+# CV project entry
+
+**SnowCorp Linux Support Lab** | Ubuntu Server, Docker Compose, Nginx, Python | December 2026
+
+- Built and verified a containerized Python API behind Nginx on Ubuntu Server, using curl, service logs, and VirtualBox snapshots to establish a working baseline.
+- Diagnosed and documented three simulated support incidents involving hostname resolution, an Nginx upstream port mismatch, and API request validation. Verified each resolution by repeating the original request.

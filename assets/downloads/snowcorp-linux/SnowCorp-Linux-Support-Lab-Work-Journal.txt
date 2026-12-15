@@ -1,0 +1,170 @@
+SnowCorp Linux Support Lab — Work Journal
+
+SESSION 1 — PREPARE THE LAB
+Status: Complete
+Dates: December 14–15, 2026
+Goal: Organize the project files, verify the Ubuntu installer, and confirm
+LNX01 boots to the installer.
+
+COMPLETED
+Created ~/Documents/SnowCorp-Linux-Support-Lab in Kali.
+Confirmed all six subfolders exist:
+  01-Planning
+  02-Screenshots
+  03-Videos
+  04-Tickets
+  05-App
+  06-Final-Report
+Saved the project plan and journal in 01-Planning.
+
+VERIFIED SETUP
+Kali reported x86_64 and systemd-detect-virt returned none.
+VBoxManage reported 7.2.20_Debianr175154.
+Downloaded ubuntu-24.04.5-live-server-amd64.iso.
+SHA-256 verification against Ubuntu's published checksum returned OK.
+Reviewed the LNX01 VirtualBox summary. It shows 4096 MB RAM, 2 virtual CPUs,
+a 30 GB disk, EFI off, and unattended installation off.
+VirtualBox labeled the guest Ubuntu 24.10 while the selected ISO is the
+verified 24.04.5 image. The installed release was confirmed during Session 2.
+
+SETUP CHECKLIST
+1. Run uname -m and systemd-detect-virt in Kali. Record the architecture
+   and whether Kali is already running in a VM. Confirm where the Ubuntu
+   VM will run before selecting the ISO. For an Intel or AMD 64-bit host,
+   choose the Ubuntu Server 24.04 LTS amd64 installer.
+2. In VirtualBox Manager, start the New VM wizard. Attach the Ubuntu Server
+   ISO and choose manual installation (Skip Unattended Installation, if
+   shown). Name the VM LNX01. Allocate 2 virtual CPUs, 4 GB RAM, and a new
+   30 GB dynamically allocated disk. Leave the first network adapter on NAT
+   with no port forwarding for this session.
+3. Review the virtual hardware summary. Save the screenshot listed below
+   so the settings can be checked before proceeding.
+
+VERIFIED EVIDENCE
+01-LNX01-VirtualBox-Settings.png — reviewed VirtualBox summary before creation.
+
+SESSION RECORD
+Host operating system: Kali Linux
+Kali virtualization check: none
+Architecture: x86_64
+VirtualBox version: 7.2.20_Debianr175154
+Installer: Ubuntu Server 24.04.5 LTS AMD64
+Verification: The installer booted on LNX01 and displayed the storage
+configuration screen on December 15, 2026.
+
+SESSION 2 — INSTALL UBUNTU SERVER
+Status: Complete
+Date: December 15, 2026
+
+INSTALL AND VERIFY
+1. From the Ubuntu installer, choose the standard Ubuntu Server installation. Select
+   the new 30 GB virtual disk for the install. Use lnx01 as the server name
+   and create a local lab account. Defer OpenSSH and extra packages.
+2. Reboot from the installed virtual disk. Remove the ISO when prompted.
+   Sign in and run:
+
+   hostnamectl --static
+   cat /etc/os-release
+   ip -br address
+
+   Confirm that the hostname is lnx01 and the installed release is 24.04 LTS.
+   Record the active network interface and its IP address if one was assigned.
+3. Shut down with sudo poweroff. In VirtualBox Manager, take a snapshot
+   named 01-Clean-Ubuntu-Install and confirm it appears under LNX01.
+
+VERIFIED RESULTS
+The storage summary showed the 30 GB VirtualBox virtual disk, with an LVM
+root volume and a separate /boot partition. Ubuntu completed the installation
+and booted from the virtual disk.
+
+- Hostname: lnx01
+- Installed release: Ubuntu 24.04.5 LTS (Noble Numbat)
+- Network interface: enp0s3, UP, IPv4 [lab address masked]
+- Snapshot: 01-Clean-Ubuntu-Install, verified in VirtualBox Manager
+  with LNX01 powered off on December 15, 2026.
+
+EVIDENCE RECEIVED
+- Terminal screenshot showing hostname, Ubuntu release, and network address.
+- VirtualBox Manager screenshot showing the clean-install snapshot and the
+  powered-off LNX01 VM.
+
+NEXT SESSION
+Start LNX01, update Ubuntu packages, and set up Docker Compose, Nginx, and the
+demo API. Capture the working service baseline.
+
+SESSION 3 — DEPLOY AND VERIFY THE APP
+Status: Complete
+Date: December 15, 2026
+
+COMPLETED AND VERIFIED
+- Installed Docker from Ubuntu's packages after updating the guest.
+- Docker 29.1.3 and Docker Compose 2.40.3 reported their versions.
+  The Docker service was active.
+- Deployed the Python demo API and Nginx in ~/snowcorp-app with Compose.
+  Nginx 1.30.9 published the service on 127.0.0.1:8080 inside LNX01.
+- All three application files passed SHA-256 verification after transfer.
+- Both containers were up. GET http://127.0.0.1:8080/health returned
+  HTTP 200 with {"status": "ok"}. Both containers logged the request as 200.
+- Verified snapshot 02-App-Baseline-Verified with LNX01 powered off.
+
+DEPLOYMENT ISSUE AND RECOVERY
+The virtual keyboard transfer introduced extra characters in app.py. The
+API container exited with SyntaxError, and Nginx reported that it could not
+resolve the API upstream. The first optical mount reported that the drive
+contained no medium. Attached the VirtualBox disc image to IDE port 0,
+device 0, then mounted it read-only in Ubuntu. Replaced the three app files
+from the disc, verified the SHA-256 checksums, and recreated both
+containers. The same health request then returned HTTP 200.
+
+EVIDENCE RECEIVED
+- Docker and Compose versions and active Docker service.
+- Terminal showing the deployment error and subsequent successful recovery.
+- Both running containers, HTTP 200 response, and matching API and Nginx logs.
+- VirtualBox Manager showing the powered-off VM and app baseline snapshot.
+
+NEXT SESSION
+Run and document the three support cases. Start with SC-LNX-001 and capture
+the hostname resolution failure, the working local health check, and the
+successful retest after adding the lab hostname.
+
+SESSION 4 — RUN THE SUPPORT CASES
+Status: Complete
+Date: December 15, 2026
+
+SC-LNX-001: The request by hostname failed to resolve while the direct
+loopback health check returned HTTP 200. Added support.snowcorp.test to the
+local hosts file with address 127.0.0.1. Repeating the original hostname
+request returned HTTP 200.
+
+SC-LNX-002: The lab proxy attempted to reach the API on port 8001 and
+returned HTTP 502. The Nginx error log showed connection refused on that
+port. The API startup log showed port 8000. Restored port 8000 in
+nginx.conf, recreated Nginx, and verified HTTP 200 on the original URL.
+
+SC-LNX-003: The demo API rejected an empty JSON object with HTTP 400 and
+the message subject is required. Resubmitted to the same endpoint with a
+non-empty subject and verified HTTP 200 and status accepted.
+
+EVIDENCE RECEIVED
+Screenshots show the reported symptom and the successful retest for each
+of the three tickets. All three ticket write-ups have been prepared.
+
+SESSION 5 — RECORD AND PACKAGE THE PROJECT
+Status: Complete
+Date: December 15, 2026
+
+Recorded the SC-LNX-002 walkthrough on LNX01. The original recording
+captured the upstream correction but clipped the left edge of the
+terminal. The 45-second MP4 uses the original action footage and
+terminal screenshots from the same run to show the 502 and 200
+responses clearly.
+
+Packaged 12 screenshots and their index, the walkthrough, three
+support tickets, the tested app and its setup guide, the plan and
+journal, the final report, portfolio write-up, and CV entry.
+
+INSTALLATION REFERENCES
+Ubuntu Server installer: https://releases.ubuntu.com/24.04/
+Ubuntu Server installation guide: https://ubuntu.com/server/docs/tutorial/basic-installation/
+VirtualBox VM creation: https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/create-vm.html
+VirtualBox snapshots: https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/working-with-vms.html

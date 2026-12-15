@@ -1,0 +1,5 @@
+# Screenshot evidence
+
+Public gallery: https://yanissnow.github.io/projects/snowcorp-linux/evidence/?kind=image
+
+12 captures cover VirtualBox setup, installation and snapshots, Docker verification and recovery, and all three support ticket retests.

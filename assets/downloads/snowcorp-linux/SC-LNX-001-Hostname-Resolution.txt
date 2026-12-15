@@ -1,0 +1,25 @@
+# SC-LNX-001 · Client cannot resolve the lab hostname
+
+**Status** Resolved on December 15, 2026
+**Environment** SnowCorp Linux Support Lab, LNX01
+
+## Reported issue and impact
+
+The client on LNX01 could not reach the health endpoint by its support hostname. The request to `http://support.snowcorp.test:8080/health` returned curl error 6 before it reached Nginx.
+
+## Diagnosis
+
+The same request to `http://127.0.0.1:8080/health` returned `HTTP/1.1 200 OK` with `{"status": "ok"}`. That isolated the problem to hostname resolution on the client. The local resolver had no entry for `support.snowcorp.test`.
+
+## Resolution and verification
+
+Added `127.0.0.1 support.snowcorp.test` to `/etc/hosts` on LNX01. Repeated the original hostname request and verified that Nginx returned `HTTP/1.1 200 OK` with `{"status": "ok"}`.
+
+## Customer update
+
+I added the local hostname entry on LNX01 and verified that `http://support.snowcorp.test:8080/health` now responds successfully. The hostname is configured for this lab VM.
+
+## Evidence
+
+- Original hostname resolution error and successful direct-IP health check.
+- Successful retest using the original hostname after adding the local entry.
