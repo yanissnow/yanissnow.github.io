@@ -30,6 +30,7 @@
     {label:'Home',hint:'Portfolio',href:root+'index.html'},
     {label:'About Yanis',hint:'About',href:root+'index.html#about'},
     {label:'SnowCorp case study',hint:'Project',href:root+'projects/snowcorp/'},
+    {label:'SnowCorp Linux Support Lab',hint:'Project · Ubuntu and Docker',href:root+'index.html#snowcorp-linux'},
     {label:'Explore all project evidence',hint:'139 screenshots',href:root+'projects/snowcorp/evidence/'},
     {label:'Watch the lab recordings',hint:'9 videos',href:root+'projects/snowcorp/evidence/?kind=video'},
     {label:'Read the project documents',hint:'Reports & CSV files',href:root+'projects/snowcorp/evidence/?kind=document'},
