@@ -1,0 +1,211 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SnowCorp SOC Lab Evidence | Yanis</title><meta name="description" content="Screenshots, configuration and the investigation record for the SnowCorp Wazuh lab."><meta name="theme-color" content="#0b1925"><meta property="og:title" content="SnowCorp SOC Lab Evidence | Yanis"><meta property="og:description" content="Screenshots, configuration and the investigation record for the SnowCorp Wazuh lab."><meta property="og:type" content="website"><link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg"><link rel="stylesheet" href="../../../assets/style.css"><script defer src="../../../assets/site.js"></script><script>try{const t=JSON.parse(localStorage.getItem('yanis-theme'));if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;else document.documentElement.dataset.theme='light';}catch{document.documentElement.dataset.theme='light';}</script><link rel="stylesheet" href="../../../assets/enhancements.css"><script defer src="../../../assets/enhancements.js"></script><link rel="stylesheet" href="../../../assets/portfolio.css"></head><body class="soc-case" data-root="../../../"><a class="skip-link" href="#main">Skip to content</a><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:none"><symbol id="icon-server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></symbol><symbol id="icon-monitor" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="13" rx="2"/><path d="M8 21h8M12 16v5"/></symbol><symbol id="icon-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol><symbol id="icon-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></symbol><symbol id="icon-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6Z"/><path d="m8.5 11.5 2.5 2.5 4.5-5"/></symbol><symbol id="icon-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol><symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol></svg><header class="site-header"><div class="wrap header-inner"><a class="brand" href="../../../index.html" aria-label="Yanis, home"><span class="brand-mark">y/s</span><span>Yanis<span style="color:#78939f">.</span></span></a><div class="header-tools"><button class="tool-button" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Dark theme">☾</button><button class="tool-button" type="button" data-open-quick aria-label="Open quick navigation" title="Quick navigation · Ctrl+K"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg></button></div><button class="menu-toggle" aria-label="Toggle navigation" aria-controls="site-nav" aria-expanded="false">Menu</button><nav id="site-nav" class="site-nav" aria-label="Main navigation"><a href="../../../index.html#projects">Projects</a><a href="../../../index.html#approach">Approach</a><a href="../../../index.html#about">About</a><a class="nav-external" href="https://github.com/yanissnow" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></div></header><div class="page-progress" aria-hidden="true"><span></span></div>
+<main id="main">
+<section class="archive-hero"><div class="wrap">
+  <div class="breadcrumb"><a href="../">← SnowCorp SOC case study</a><span>/</span><span>Evidence explorer</span></div>
+  <div class="eyebrow light">THE RECORD BEHIND THE PROJECT</div><h1>The evidence room.</h1>
+  <p>Browse Wazuh screenshots, troubleshooting records and supporting files by session.</p>
+  <div class="archive-stats"><span><b>20</b> screenshots</span><span><b>08</b> source files and documents</span>
+    <span><b>01</b> analyst report</span></div>
+</div></section>
+<section class="wrap" aria-label="Filter and browse evidence">
+  <div class="archive-controls">
+    <div class="archive-kind" role="group" aria-label="Evidence type">
+      <button data-kind-filter="all" aria-pressed="false">Everything</button><button data-kind-filter="image" aria-pressed="true">Screenshots · 20</button>
+      <button data-kind-filter="document" aria-pressed="false">Documents · 8</button>
+    </div>
+    <div class="archive-search-row"><label><span class="field-label">Search the evidence</span>
+      <input id="evidence-search" type="search" autocomplete="off" placeholder="Try SSH, SHA-256 or a screenshot ID…"></label>
+      <label><span class="field-label">Project stage</span><select id="evidence-session"><option value="all">All sessions</option><option value="1">Session 01 · Build the SOC server</option><option value="2">Session 02 · Reach the dashboard</option><option value="3">Session 03 · Enroll the Linux endpoint</option><option value="4">Session 04 · Configure and test detection</option><option value="5">Session 05 · Investigate the Wazuh finding</option></select></label></div>
+    <div class="archive-result-line"><span id="evidence-count" aria-live="polite">Showing the screenshot collection</span><button data-clear-filters>Clear filters</button></div>
+  </div>
+  <div id="evidence-empty" class="archive-empty" hidden>No matching files. Try another search, session or evidence type.</div>
+  <div class="archive-grid"><article class="archive-card" data-archive-item data-kind="image" data-sessions="1"
+      data-search="f01 installer file missing the installer body appeared in the terminal and bash reported the script was missing. session 1"><button class="evidence-image" type="button" aria-label="Enlarge F01 · Installer file missing"
+        data-evidence-image="../../../assets/evidence/snowcorp-soc/F01-Installer-File-Missing.webp" data-evidence-title="F01 · Installer file missing" data-evidence-alt="Installer file missing" data-evidence-caption="The installer body appeared in the terminal and Bash reported the script was missing.">
+      <img src="../../../assets/evidence/snowcorp-soc/F01-Installer-File-Missing.webp" loading="lazy" decoding="async" alt="Installer file missing">
+    </button>
+      <div class="archive-card-body"><span class="archive-card-meta">F01 / Session 1</span><h2>Installer file missing</h2>
+        <div class="archive-card-footer"><span>70 KB · WEBP</span><a href="../../../assets/evidence/snowcorp-soc/F01-Installer-File-Missing.webp" download>Screenshot ↓</a></div></div></article>
+<article class="archive-card" data-archive-item data-kind="image" data-sessions="1"
+      data-search="s01 wazuh services running `soc01` shows the wazuh manager, indexer, and dashboard as active. session 1"><button class="evidence-image" type="button" aria-label="Enlarge S01 · Wazuh services running"
+        data-evidence-image="../../../assets/evidence/snowcorp-soc/S01-SOC01-Wazuh-Services.webp" data-evidence-title="S01 · Wazuh services running" data-evidence-alt="Wazuh services running" data-evidence-caption="`SOC01` shows the Wazuh manager, indexer, and dashboard as active.">
+      <img src="../../../assets/evidence/snowcorp-soc/S01-SOC01-Wazuh-Services.webp" loading="lazy" decoding="async" alt="Wazuh services running">
+    </button>
+      <div class="archive-card-body"><span class="archive-card-meta">S01 / Session 1</span><h2>Wazuh services running</h2>
+        <div class="archive-card-footer"><span>33 KB · WEBP</span><a href="../../../assets/evidence/snowcorp-soc/S01-SOC01-Wazuh-Services.webp" download>Screenshot ↓</a></div></div></article>
+<article class="archive-card" data-archive-item data-kind="image" data-sessions="2"
+      data-search="f02 scp connection refused kali could not open a connection to port 22 on `soc01`. session 2"><button class="evidence-image" type="button" aria-label="Enlarge F02 · SCP connection refused"
+        data-evidence-image="../../../assets/evidence/snowcorp-soc/F02-SCP-Connection-Refused.webp" data-evidence-title="F02 · SCP connection refused" data-evidence-alt="SCP connection refused" data-evidence-caption="Kali could not open a connection to port 22 on `SOC01`.">
+      <img src="../../../assets/evidence/snowcorp-soc/F02-SCP-Connection-Refused.webp" loading="lazy" decoding="async" alt="SCP connection refused">
+    </button>
+      <div class="archive-card-body"><span class="archive-card-meta">F02 / Session 2</span><h2>SCP connection refused</h2>
+        <div class="archive-card-footer"><span>49 KB · WEBP</span><a href="../../../assets/evidence/snowcorp-soc/F02-SCP-Connection-Refused.webp" download>Screenshot ↓</a></div></div></article>
+<article class="archive-card" data-archive-item data-kind="image" data-sessions="2"
+      data-search="r01 ssh listener responding after installing openssh, kali reached the ssh host-key prompt. session 2"><button class="evidence-image" type="button" aria-label="Enlarge R01 · SSH listener responding"
+        data-evidence-image="../../../assets/evidence/snowcorp-soc/R01-SSH-Host-Key-Prompt.webp" data-evidence-title="R01 · SSH listener responding" data-evidence-alt="SSH listener responding" data-evidence-caption="After installing OpenSSH, Kali reached the SSH host-key prompt.">
+      <img src="../../../assets/evidence/snowcorp-soc/R01-SSH-Host-Key-Prompt.webp" loading="lazy" decoding="async" alt="SSH listener responding">
+    </button>
+      <div class="archive-card-body"><span class="archive-card-meta">R01 / Session 2</span><h2>SSH listener responding</h2>
+        <div class="archive-card-footer"><span>123 KB · WEBP</span><a href="../../../assets/evidence/snowcorp-soc/R01-SSH-Host-Key-Prompt.webp" download>Screenshot ↓</a></div></div></article>
+<article class="archive-card" data-archive-item data-kind="image" data-sessions="2"
+      data-search="f03 ssh authentication rejected ssh accepted the connection and rejected the attempted password authentication. session 2"><button class="evidence-image" type="button" aria-label="Enlarge F03 · SSH authentication rejected"
+        data-evidence-image="../../../assets/evidence/snowcorp-soc/F03-SSH-Authentication-Rejected.webp" data-evidence-title="F03 · SSH authentication rejected" data-evidence-alt="SSH authentication rejected" data-evidence-caption="SSH accepted the connection and rejected the attempted password authentication.">
+      <img src="../../../assets/evidence/snowcorp-soc/F03-SSH-Authentication-Rejected.webp" loading="lazy" decoding="async" alt="SSH authentication rejected">
+    </button>
+      <div class="archive-card-body"><span class="archive-card-meta">F03 / Session 2</span><h2>SSH authentication rejected</h2>
+        <div class="archive-card-footer"><span>28 KB · WEBP</span><a href="../../../assets/evidence/snowcorp-soc/F03-SSH-Authentication-Rejected.webp" download>Screenshot ↓</a></div></div></article>
+<article class="archive-card" data-archive-item data-kind="image" data-sessions="2"
+      data-search="f04 certificate missing from transfer directory a `cd`/`cp` typo left the temporary directory empty. session 2"><button class="evidence-image" type="button" aria-label="Enlarge F04 · Certificate missing from transfer directory"
+        data-evidence-image="../../../assets/evidence/snowcorp-soc/F04-Certificate-Transfer-File-Missing.webp" data-evidence-title="F04 · Certificate missing from transfer directory" data-evidence-alt="Certificate missing from transfer directory" data-evidence-caption="A `cd`/`cp` typo left the temporary directory empty.">
+      <img src="../../../assets/evidence/snowcorp-soc/F04-Certificate-Transfer-File-Missing.webp" loading="lazy" decoding="async" alt="Certificate missing from transfer directory">
+    </button>
+      <div class="archive-card-body"><span class="archive-card-meta">F04 / Session 2</span><h2>Certificate missing from transfer directory</h2>
+        <div class="archive-card-footer"><span>89 KB · WEBP</span><a href="../../../assets/evidence/snowcorp-soc/F04-Certificate-Transfer-File-Missing.webp" download>Screenshot ↓</a></div></div></article>
+<article class="archive-card" data-archive-item data-kind="image" data-sessions="2"
+      data-search="r02 public ca transfer verified the download returned http 200, and the source and destination sha-256 hashes match. session 2"><button class="evidence-image" type="button" aria-label="Enlarge R02 · Public CA transfer verified"
+        data-evidence-image="../../../assets/evidence/snowcorp-soc/R02-Certificate-Transfer-Hashes-Match.webp" data-evidence-title="R02 · Public CA transfer verified" data-evidence-alt="Public CA transfer verified" data-evidence-caption="The download returned HTTP 200, and the source and destination SHA-256 hashes match.">
+      <img src="../../../assets/evidence/snowcorp-soc/R02-Certificate-Transfer-Hashes-Match.webp" loading="lazy" decoding="async" alt="Public CA transfer verified">
+    </button>
+      <div class="archive-card-body"><span class="archive-card-meta">R02 / Session 2</span><h2>Public CA transfer verified</h2>
+        <div class="archive-card-footer"><span>51 KB · WEBP</span><a href="../../../assets/evidence/snowcorp-soc/R02-Certificate-Transfer-Hashes-Match.webp" download>Screenshot ↓</a></div></div></article>
+<article class="archive-card" data-archive-item data-kind="image" data-sessions="2"
+      data-search="s02 dashboard login reachable wazuh’s sign-in page opened and the temporary transfer server had stopped. session 2"><button class="evidence-image" type="button" aria-label="Enlarge S02 · Dashboard login reachable"
+        data-evidence-image="../../../assets/evidence/snowcorp-soc/S02-Dashboard-Login-Reachable.webp" data-evidence-title="S02 · Dashboard login reachable" data-evidence-alt="Dashboard login reachable" data-evidence-caption="Wazuh’s sign-in page opened and the temporary transfer server had stopped.">
+      <img src="../../../assets/evidence/snowcorp-soc/S02-Dashboard-Login-Reachable.webp" loading="lazy" decoding="async" alt="Dashboard login reachable">
+    </button>
+      <div class="archive-card-body"><span class="archive-card-meta">S02 / Session 2</span><h2>Dashboard login reachable</h2>
+        <div class="archive-card-footer"><span>90 KB · WEBP</span><a href="../../../assets/evidence/snowcorp-soc/S02-Dashboard-Login-Reachable.webp" download>Screenshot ↓</a></div></div></article>
+<article class="archive-card" data-archive-item data-kind="image" data-sessions="2"
+      data-search="s03 dashboard baseline the authenticated overview showed zero registered agents before enrollment. session 2"><button class="evidence-image" type="button" aria-label="Enlarge S03 · Dashboard baseline"
+        data-evidence-image="../../../assets/evidence/snowcorp-soc/S03-Dashboard-Baseline.webp" data-evidence-title="S03 · Dashboard baseline" data-evidence-alt="Dashboard baseline" data-evidence-caption="The authenticated Overview showed zero registered agents before enrollment.">
+      <img src="../../../assets/evidence/snowcorp-soc/S03-Dashboard-Baseline.webp" loading="lazy" decoding="async" alt="Dashboard baseline">
+    </button>
+      <div class="archive-card-body"><span class="archive-card-meta">S03 / Session 2</span><h2>Dashboard baseline</h2>
+        <div class="archive-card-footer"><span>25 KB · WEBP</span><a href="../../../assets/evidence/snowcorp-soc/S03-Dashboard-Baseline.webp" download>Screenshot ↓</a></div></div></article>
+<article class="archive-card" data-archive-item data-kind="image" data-sessions="3"
+      data-search="f05 agent service missing network reachability succeeded and systemd reported the agent service was missing. session 3"><button class="evidence-image" type="button" aria-label="Enlarge F05 · Agent service missing"
+        data-evidence-image="../../../assets/evidence/snowcorp-soc/F05-Agent-Unit-Missing.webp" data-evidence-title="F05 · Agent service missing" data-evidence-alt="Agent service missing" data-evidence-caption="Network reachability succeeded and systemd reported the agent service was missing.">
+      <img src="../../../assets/evidence/snowcorp-soc/F05-Agent-Unit-Missing.webp" loading="lazy" decoding="async" alt="Agent service missing">
+    </button>
+      <div class="archive-card-body"><span class="archive-card-meta">F05 / Session 3</span><h2>Agent service missing</h2>
+        <div class="archive-card-footer"><span>16 KB · WEBP</span><a href="../../../assets/evidence/snowcorp-soc/F05-Agent-Unit-Missing.webp" download>Screenshot ↓</a></div></div></article>
+<article class="archive-card" data-archive-item data-kind="image" data-sessions="3"
+      data-search="s04 lnx01 active wazuh shows one active agent, `lnx01` (`001`), running ubuntu 24.04.5 lts. session 3"><button class="evidence-image" type="button" aria-label="Enlarge S04 · LNX01 active"
+        data-evidence-image="../../../assets/evidence/snowcorp-soc/S04-LNX01-Active.webp" data-evidence-title="S04 · LNX01 active" data-evidence-alt="LNX01 active" data-evidence-caption="Wazuh shows one active agent, `LNX01` (`001`), running Ubuntu 24.04.5 LTS.">
+      <img src="../../../assets/evidence/snowcorp-soc/S04-LNX01-Active.webp" loading="lazy" decoding="async" alt="LNX01 active">
+    </button>
+      <div class="archive-card-body"><span class="archive-card-meta">S04 / Session 3</span><h2>LNX01 active</h2>
+        <div class="archive-card-footer"><span>35 KB · WEBP</span><a href="../../../assets/evidence/snowcorp-soc/S04-LNX01-Active.webp" download>Screenshot ↓</a></div></div></article>
+<article class="archive-card" data-archive-item data-kind="image" data-sessions="3"
+      data-search="s05 enrollment token revoked the enrollment token shows revoked after one use. session 3"><button class="evidence-image" type="button" aria-label="Enlarge S05 · Enrollment token revoked"
+        data-evidence-image="../../../assets/evidence/snowcorp-soc/S05-Enrollment-Token-Revoked.webp" data-evidence-title="S05 · Enrollment token revoked" data-evidence-alt="Enrollment token revoked" data-evidence-caption="The enrollment token shows Revoked after one use.">
+      <img src="../../../assets/evidence/snowcorp-soc/S05-Enrollment-Token-Revoked.webp" loading="lazy" decoding="async" alt="Enrollment token revoked">
+    </button>
+      <div class="archive-card-body"><span class="archive-card-meta">S05 / Session 3</span><h2>Enrollment token revoked</h2>
+        <div class="archive-card-footer"><span>25 KB · WEBP</span><a href="../../../assets/evidence/snowcorp-soc/S05-Enrollment-Token-Revoked.webp" download>Screenshot ↓</a></div></div></article>
+<article class="archive-card" data-archive-item data-kind="image" data-sessions="4"
+      data-search="s06 real-time monitoring started the agent monitored `/opt/snowcorp-soc` and logged a clock difference during startup. session 4"><button class="evidence-image" type="button" aria-label="Enlarge S06 · Real-time monitoring started"
+        data-evidence-image="../../../assets/evidence/snowcorp-soc/S06-FIM-Started-and-Clock-Skew.webp" data-evidence-title="S06 · Real-time monitoring started" data-evidence-alt="Real-time monitoring started" data-evidence-caption="The agent monitored `/opt/snowcorp-soc` and logged a clock difference during startup.">
+      <img src="../../../assets/evidence/snowcorp-soc/S06-FIM-Started-and-Clock-Skew.webp" loading="lazy" decoding="async" alt="Real-time monitoring started">
+    </button>
+      <div class="archive-card-body"><span class="archive-card-meta">S06 / Session 4</span><h2>Real-time monitoring started</h2>
+        <div class="archive-card-footer"><span>112 KB · WEBP</span><a href="../../../assets/evidence/snowcorp-soc/S06-FIM-Started-and-Clock-Skew.webp" download>Screenshot ↓</a></div></div></article>
+<article class="archive-card" data-archive-item data-kind="image" data-sessions="4"
+      data-search="s07 clocks synchronized both guests reported active ntp and synchronized clocks at the follow-up. session 4"><button class="evidence-image" type="button" aria-label="Enlarge S07 · Clocks synchronized"
+        data-evidence-image="../../../assets/evidence/snowcorp-soc/S07-Both-VM-Clocks-Synchronized.webp" data-evidence-title="S07 · Clocks synchronized" data-evidence-alt="Clocks synchronized" data-evidence-caption="Both guests reported active NTP and synchronized clocks at the follow-up.">
+      <img src="../../../assets/evidence/snowcorp-soc/S07-Both-VM-Clocks-Synchronized.webp" loading="lazy" decoding="async" alt="Clocks synchronized">
+    </button>
+      <div class="archive-card-body"><span class="archive-card-meta">S07 / Session 4</span><h2>Clocks synchronized</h2>
+        <div class="archive-card-footer"><span>42 KB · WEBP</span><a href="../../../assets/evidence/snowcorp-soc/S07-Both-VM-Clocks-Synchronized.webp" download>Screenshot ↓</a></div></div></article>
+<article class="archive-card" data-archive-item data-kind="image" data-sessions="4"
+      data-search="s08 controlled file change the terminal shows `maintenance=false` becoming `maintenance=true` and both sha-256 hashes. session 4"><button class="evidence-image" type="button" aria-label="Enlarge S08 · Controlled file change"
+        data-evidence-image="../../../assets/evidence/snowcorp-soc/S08-Controlled-File-Change.webp" data-evidence-title="S08 · Controlled file change" data-evidence-alt="Controlled file change" data-evidence-caption="The terminal shows `maintenance=false` becoming `maintenance=true` and both SHA-256 hashes.">
+      <img src="../../../assets/evidence/snowcorp-soc/S08-Controlled-File-Change.webp" loading="lazy" decoding="async" alt="Controlled file change">
+    </button>
+      <div class="archive-card-body"><span class="archive-card-meta">S08 / Session 4</span><h2>Controlled file change</h2>
+        <div class="archive-card-footer"><span>23 KB · WEBP</span><a href="../../../assets/evidence/snowcorp-soc/S08-Controlled-File-Change.webp" download>Screenshot ↓</a></div></div></article>
+<article class="archive-card" data-archive-item data-kind="image" data-sessions="5"
+      data-search="s09 wazuh finding action and timestamps the expanded finding shows the modification and its event timestamps. session 5"><button class="evidence-image" type="button" aria-label="Enlarge S09 · Wazuh finding action and timestamps"
+        data-evidence-image="../../../assets/evidence/snowcorp-soc/S09-Finding-Action-and-Timestamps.webp" data-evidence-title="S09 · Wazuh finding action and timestamps" data-evidence-alt="Wazuh finding action and timestamps" data-evidence-caption="The expanded finding shows the modification and its event timestamps.">
+      <img src="../../../assets/evidence/snowcorp-soc/S09-Finding-Action-and-Timestamps.webp" loading="lazy" decoding="async" alt="Wazuh finding action and timestamps">
+    </button>
+      <div class="archive-card-body"><span class="archive-card-meta">S09 / Session 5</span><h2>Wazuh finding action and timestamps</h2>
+        <div class="archive-card-footer"><span>57 KB · WEBP</span><a href="../../../assets/evidence/snowcorp-soc/S09-Finding-Action-and-Timestamps.webp" download>Screenshot ↓</a></div></div></article>
+<article class="archive-card" data-archive-item data-kind="image" data-sessions="5"
+      data-search="s10 wazuh finding hash the finding’s sha-256 matches the final hash from the terminal. session 5"><button class="evidence-image" type="button" aria-label="Enlarge S10 · Wazuh finding hash"
+        data-evidence-image="../../../assets/evidence/snowcorp-soc/S10-Finding-File-Hash.webp" data-evidence-title="S10 · Wazuh finding hash" data-evidence-alt="Wazuh finding hash" data-evidence-caption="The finding’s SHA-256 matches the final hash from the terminal.">
+      <img src="../../../assets/evidence/snowcorp-soc/S10-Finding-File-Hash.webp" loading="lazy" decoding="async" alt="Wazuh finding hash">
+    </button>
+      <div class="archive-card-body"><span class="archive-card-meta">S10 / Session 5</span><h2>Wazuh finding hash</h2>
+        <div class="archive-card-footer"><span>57 KB · WEBP</span><a href="../../../assets/evidence/snowcorp-soc/S10-Finding-File-Hash.webp" download>Screenshot ↓</a></div></div></article>
+<article class="archive-card" data-archive-item data-kind="image" data-sessions="5"
+      data-search="s11 wazuh finding endpoint and path the finding identifies `lnx01` and `/opt/snowcorp-soc/service.conf`. session 5"><button class="evidence-image" type="button" aria-label="Enlarge S11 · Wazuh finding endpoint and path"
+        data-evidence-image="../../../assets/evidence/snowcorp-soc/S11-Finding-Endpoint-and-Path.webp" data-evidence-title="S11 · Wazuh finding endpoint and path" data-evidence-alt="Wazuh finding endpoint and path" data-evidence-caption="The finding identifies `LNX01` and `/opt/snowcorp-soc/service.conf`.">
+      <img src="../../../assets/evidence/snowcorp-soc/S11-Finding-Endpoint-and-Path.webp" loading="lazy" decoding="async" alt="Wazuh finding endpoint and path">
+    </button>
+      <div class="archive-card-body"><span class="archive-card-meta">S11 / Session 5</span><h2>Wazuh finding endpoint and path</h2>
+        <div class="archive-card-footer"><span>54 KB · WEBP</span><a href="../../../assets/evidence/snowcorp-soc/S11-Finding-Endpoint-and-Path.webp" download>Screenshot ↓</a></div></div></article>
+<article class="archive-card" data-archive-item data-kind="image" data-sessions="5"
+      data-search="s12 wazuh finding severity and rule mapping wazuh shows medium severity and maps the detection to t1565.001. session 5"><button class="evidence-image" type="button" aria-label="Enlarge S12 · Wazuh finding severity and rule mapping"
+        data-evidence-image="../../../assets/evidence/snowcorp-soc/S12-Finding-Severity-and-Rule-Mapping.webp" data-evidence-title="S12 · Wazuh finding severity and rule mapping" data-evidence-alt="Wazuh finding severity and rule mapping" data-evidence-caption="Wazuh shows medium severity and maps the detection to T1565.001.">
+      <img src="../../../assets/evidence/snowcorp-soc/S12-Finding-Severity-and-Rule-Mapping.webp" loading="lazy" decoding="async" alt="Wazuh finding severity and rule mapping">
+    </button>
+      <div class="archive-card-body"><span class="archive-card-meta">S12 / Session 5</span><h2>Wazuh finding severity and rule mapping</h2>
+        <div class="archive-card-footer"><span>53 KB · WEBP</span><a href="../../../assets/evidence/snowcorp-soc/S12-Finding-Severity-and-Rule-Mapping.webp" download>Screenshot ↓</a></div></div></article>
+<article class="archive-card" data-archive-item data-kind="image" data-sessions="5"
+      data-search="s13 virtualbox inventory the kali host lists `lnx01` and `soc01`. session 5"><button class="evidence-image" type="button" aria-label="Enlarge S13 · VirtualBox inventory"
+        data-evidence-image="../../../assets/evidence/snowcorp-soc/S13-Kali-VirtualBox-Inventory.webp" data-evidence-title="S13 · VirtualBox inventory" data-evidence-alt="VirtualBox inventory" data-evidence-caption="The Kali host lists `LNX01` and `SOC01`.">
+      <img src="../../../assets/evidence/snowcorp-soc/S13-Kali-VirtualBox-Inventory.webp" loading="lazy" decoding="async" alt="VirtualBox inventory">
+    </button>
+      <div class="archive-card-body"><span class="archive-card-meta">S13 / Session 5</span><h2>VirtualBox inventory</h2>
+        <div class="archive-card-footer"><span>7 KB · WEBP</span><a href="../../../assets/evidence/snowcorp-soc/S13-Kali-VirtualBox-Inventory.webp" download>Screenshot ↓</a></div></div></article><article class="archive-card" data-archive-item data-kind="document" data-sessions="5"
+      data-search="case study and technical summary snowcorp-soc-lab-case-study.txt session 5" hidden>
+      <div class="archive-doc-icon"><svg class="icon" aria-hidden="true"><use href="#icon-file"></use></svg></div><div class="archive-card-body"><span class="archive-card-meta">TXT / Session 5</span>
+      <h2>Case study and technical summary</h2><div class="archive-doc-path">SnowCorp-SOC-Lab-Case-Study.txt</div>
+      <div class="archive-card-footer"><span>4 KB</span><a href="../../../assets/downloads/snowcorp-soc/SnowCorp-SOC-Lab-Case-Study.txt" download>Download ↓</a></div></div></article>
+<article class="archive-card" data-archive-item data-kind="document" data-sessions="all"
+      data-search="five-session project plan snowcorp-soc-lab-project-plan.txt all sessions" hidden>
+      <div class="archive-doc-icon"><svg class="icon" aria-hidden="true"><use href="#icon-file"></use></svg></div><div class="archive-card-body"><span class="archive-card-meta">TXT / All sessions</span>
+      <h2>Five-session project plan</h2><div class="archive-doc-path">SnowCorp-SOC-Lab-Project-Plan.txt</div>
+      <div class="archive-card-footer"><span>2 KB</span><a href="../../../assets/downloads/snowcorp-soc/SnowCorp-SOC-Lab-Project-Plan.txt" download>Download ↓</a></div></div></article>
+<article class="archive-card" data-archive-item data-kind="document" data-sessions="all"
+      data-search="work journal and troubleshooting snowcorp-soc-lab-work-journal.txt all sessions" hidden>
+      <div class="archive-doc-icon"><svg class="icon" aria-hidden="true"><use href="#icon-file"></use></svg></div><div class="archive-card-body"><span class="archive-card-meta">TXT / All sessions</span>
+      <h2>Work journal and troubleshooting</h2><div class="archive-doc-path">SnowCorp-SOC-Lab-Work-Journal.txt</div>
+      <div class="archive-card-footer"><span>3 KB</span><a href="../../../assets/downloads/snowcorp-soc/SnowCorp-SOC-Lab-Work-Journal.txt" download>Download ↓</a></div></div></article>
+<article class="archive-card" data-archive-item data-kind="document" data-sessions="1 2 3 4"
+      data-search="setup and reproduction guide wazuh-lab-setup-guide.txt sessions 1, 2, 3, 4" hidden>
+      <div class="archive-doc-icon"><svg class="icon" aria-hidden="true"><use href="#icon-file"></use></svg></div><div class="archive-card-body"><span class="archive-card-meta">TXT / Sessions 1, 2, 3, 4</span>
+      <h2>Setup and reproduction guide</h2><div class="archive-doc-path">Wazuh-Lab-Setup-Guide.txt</div>
+      <div class="archive-card-footer"><span>3 KB</span><a href="../../../assets/downloads/snowcorp-soc/Wazuh-Lab-Setup-Guide.txt" download>Download ↓</a></div></div></article>
+<article class="archive-card" data-archive-item data-kind="document" data-sessions="4"
+      data-search="file integrity monitoring configuration fim-directories.xml session 4" hidden>
+      <div class="archive-doc-icon"><svg class="icon" aria-hidden="true"><use href="#icon-file"></use></svg></div><div class="archive-card-body"><span class="archive-card-meta">XML / Session 4</span>
+      <h2>File integrity monitoring configuration</h2><div class="archive-doc-path">fim-directories.xml</div>
+      <div class="archive-card-footer"><span>1 KB</span><a href="../../../assets/downloads/snowcorp-soc/fim-directories.xml" download>Download ↓</a></div></div></article>
+<article class="archive-card" data-archive-item data-kind="document" data-sessions="all"
+      data-search="screenshot evidence index evidence-index.txt all sessions" hidden>
+      <div class="archive-doc-icon"><svg class="icon" aria-hidden="true"><use href="#icon-file"></use></svg></div><div class="archive-card-body"><span class="archive-card-meta">TXT / All sessions</span>
+      <h2>Screenshot evidence index</h2><div class="archive-doc-path">Evidence-Index.txt</div>
+      <div class="archive-card-footer"><span>4 KB</span><a href="../../../assets/downloads/snowcorp-soc/Evidence-Index.txt" download>Download ↓</a></div></div></article>
+<article class="archive-card" data-archive-item data-kind="document" data-sessions="5"
+      data-search="cv and interview notes cv-and-interview-notes.txt session 5" hidden>
+      <div class="archive-doc-icon"><svg class="icon" aria-hidden="true"><use href="#icon-file"></use></svg></div><div class="archive-card-body"><span class="archive-card-meta">TXT / Session 5</span>
+      <h2>CV and interview notes</h2><div class="archive-doc-path">CV-and-Interview-Notes.txt</div>
+      <div class="archive-card-footer"><span>1 KB</span><a href="../../../assets/downloads/snowcorp-soc/CV-and-Interview-Notes.txt" download>Download ↓</a></div></div></article>
+<article class="archive-card" data-archive-item data-kind="document" data-sessions="all"
+      data-search="project readme snowcorp-soc-lab-readme.txt all sessions" hidden>
+      <div class="archive-doc-icon"><svg class="icon" aria-hidden="true"><use href="#icon-file"></use></svg></div><div class="archive-card-body"><span class="archive-card-meta">TXT / All sessions</span>
+      <h2>Project README</h2><div class="archive-doc-path">SnowCorp-SOC-Lab-README.txt</div>
+      <div class="archive-card-footer"><span>1 KB</span><a href="../../../assets/downloads/snowcorp-soc/SnowCorp-SOC-Lab-README.txt" download>Download ↓</a></div></div></article></div>
+  <div class="archive-more"><button class="button button-dark" id="load-evidence">Show more files ↓</button></div>
+</section>
+<section class="wrap data-panel" id="report-data"><div class="data-panel-heading">
+  <div><div class="eyebrow teal">FROM THE INVESTIGATION</div><h2>Inspect the alert record.</h2><p>Compare the finding with the endpoint record.</p></div>
+</div><div class="table-scroll"><table class="report-table"><thead><tr><th scope="col">Alert</th><th scope="col">Endpoint</th><th scope="col">Severity</th><th scope="col">Disposition</th></tr></thead>
+  <tbody><tr><td>File modified</td><td>LNX01 · 001</td><td>Medium</td><td>Authorized lab change</td></tr></tbody></table></div>
+  <div class="hash-panel"><strong>✓ Finding correlated with SHA-256</strong><p>The terminal and Wazuh recorded the same final hash.</p>
+    <p><a href="../#analyst-report">Read the analyst report ↗</a></p></div>
+</section>
+<div class="wrap archive-footnote">Public captures redact lab addresses and account identifiers.</div>
+</main><dialog class="lightbox" id="evidence-dialog" aria-labelledby="evidence-dialog-title"><div class="lightbox-header"><strong id="evidence-dialog-title" data-dialog-title>Lab evidence</strong><button class="lightbox-close" aria-label="Close enlarged image">×</button></div><img alt=""><div class="lightbox-tools"><button type="button" data-dialog-prev aria-label="Previous evidence image">← Previous</button><span data-dialog-count></span><button type="button" data-dialog-next aria-label="Next evidence image">Next →</button><a data-dialog-download href="#" download>Screenshot ↓</a></div><p></p></dialog><footer class="site-footer"><div class="wrap"><div class="footer-inner"><div><a class="brand" href="../../../index.html"><span class="brand-mark">y/s</span>Yanis.</a><p>IT systems. Security controls. Documented results.</p></div><div class="footer-links"><a href="../../../index.html#projects">Explore the work ↗</a><a href="https://github.com/yanissnow" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div><div class="footer-bottom"><span>© 2026 Yanis · Personal portfolio</span><span>Built around practical work.<button class="surprise-button" type="button" data-surprise aria-label="A small SnowCorp surprise" title="Stay curious">❄</button></span></div></div></footer><dialog class="quick-dialog" id="quick-navigation" aria-labelledby="quick-nav-title"><div class="quick-header"><span id="quick-nav-title">Find your way around.</span><button type="button" data-close-quick aria-label="Close quick navigation">Esc</button></div><div class="quick-input-wrap"><input type="search" autocomplete="off" spellcheck="false" aria-label="Search portfolio navigation" placeholder="Search a project, session or evidence…"></div><div class="quick-results"></div><p class="quick-hint">Enter opens the first result · ↓ to browse · Esc to close</p></dialog><div class="site-toast" role="status" aria-live="polite"></div><button class="back-top" type="button" data-back-top aria-label="Back to top" hidden>↑</button></body></html>

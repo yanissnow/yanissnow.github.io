@@ -1,0 +1,38 @@
+# Screenshot evidence
+
+These are the original captures from the lab, organized by task. Failure entries are included alongside the recovery they prompted.
+
+## Deployment and dashboard
+
+| Screenshot | What it shows |
+| --- | --- |
+| F01 · Installer file missing (https://yanissnow.github.io/assets/evidence/snowcorp-soc/F01-Installer-File-Missing.webp) | The installer body appeared in the terminal and Bash reported the script was missing. |
+| S01 · Wazuh services running (https://yanissnow.github.io/assets/evidence/snowcorp-soc/S01-SOC01-Wazuh-Services.webp) | `SOC01` shows the Wazuh manager, indexer, and dashboard as active. |
+| F02 · SCP connection refused (https://yanissnow.github.io/assets/evidence/snowcorp-soc/F02-SCP-Connection-Refused.webp) | Kali could not open a connection to port 22 on `SOC01`. |
+| R01 · SSH listener responding (https://yanissnow.github.io/assets/evidence/snowcorp-soc/R01-SSH-Host-Key-Prompt.webp) | After installing OpenSSH, Kali reached the SSH host-key prompt. |
+| F03 · SSH authentication rejected (https://yanissnow.github.io/assets/evidence/snowcorp-soc/F03-SSH-Authentication-Rejected.webp) | SSH accepted the connection and rejected the attempted password authentication. |
+| F04 · Certificate missing from transfer directory (https://yanissnow.github.io/assets/evidence/snowcorp-soc/F04-Certificate-Transfer-File-Missing.webp) | A `cd`/`cp` typo left the temporary directory empty. |
+| R02 · Public CA transfer verified (https://yanissnow.github.io/assets/evidence/snowcorp-soc/R02-Certificate-Transfer-Hashes-Match.webp) | The download returned HTTP 200, and the source and destination SHA-256 hashes match. |
+| S02 · Dashboard login reachable (https://yanissnow.github.io/assets/evidence/snowcorp-soc/S02-Dashboard-Login-Reachable.webp) | Wazuh’s sign-in page opened and the temporary transfer server had stopped. |
+| S03 · Dashboard baseline (https://yanissnow.github.io/assets/evidence/snowcorp-soc/S03-Dashboard-Baseline.webp) | The authenticated Overview showed zero registered agents before enrollment. |
+
+## Linux agent
+
+| Screenshot | What it shows |
+| --- | --- |
+| F05 · Agent service missing (https://yanissnow.github.io/assets/evidence/snowcorp-soc/F05-Agent-Unit-Missing.webp) | Network reachability succeeded and systemd reported the agent service was missing. |
+| S04 · LNX01 active (https://yanissnow.github.io/assets/evidence/snowcorp-soc/S04-LNX01-Active.webp) | Wazuh shows one active agent, `LNX01` (`001`), running Ubuntu 24.04.5 LTS. |
+| S05 · Enrollment token revoked (https://yanissnow.github.io/assets/evidence/snowcorp-soc/S05-Enrollment-Token-Revoked.webp) | The enrollment token shows Revoked after one use. |
+
+## Detection and investigation
+
+| Screenshot | What it shows |
+| --- | --- |
+| S06 · Real-time monitoring started (https://yanissnow.github.io/assets/evidence/snowcorp-soc/S06-FIM-Started-and-Clock-Skew.webp) | The agent monitored `/opt/snowcorp-soc` and logged a clock difference during startup. |
+| S07 · Clocks synchronized (https://yanissnow.github.io/assets/evidence/snowcorp-soc/S07-Both-VM-Clocks-Synchronized.webp) | Both guests reported active NTP and synchronized clocks at the follow-up. |
+| S08 · Controlled file change (https://yanissnow.github.io/assets/evidence/snowcorp-soc/S08-Controlled-File-Change.webp) | The terminal shows `maintenance=false` becoming `maintenance=true` and both SHA-256 hashes. |
+| S09 · Wazuh finding action and timestamps (https://yanissnow.github.io/assets/evidence/snowcorp-soc/S09-Finding-Action-and-Timestamps.webp) | The expanded finding shows the modification and its event timestamps. |
+| S10 · Wazuh finding hash (https://yanissnow.github.io/assets/evidence/snowcorp-soc/S10-Finding-File-Hash.webp) | The finding’s SHA-256 matches the final hash from the terminal. |
+| S11 · Wazuh finding endpoint and path (https://yanissnow.github.io/assets/evidence/snowcorp-soc/S11-Finding-Endpoint-and-Path.webp) | The finding identifies `LNX01` and `/opt/snowcorp-soc/service.conf`. |
+| S12 · Wazuh finding severity and rule mapping (https://yanissnow.github.io/assets/evidence/snowcorp-soc/S12-Finding-Severity-and-Rule-Mapping.webp) | Wazuh shows medium severity and maps the detection to T1565.001. |
+| S13 · VirtualBox inventory (https://yanissnow.github.io/assets/evidence/snowcorp-soc/S13-Kali-VirtualBox-Inventory.webp) | The Kali host lists `LNX01` and `SOC01`. |

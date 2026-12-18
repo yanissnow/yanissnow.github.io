@@ -1,0 +1,35 @@
+# SnowCorp SOC Lab
+
+## File integrity monitoring and alert triage with Wazuh
+
+I deployed Wazuh on Ubuntu, enrolled a Linux endpoint, and investigated a real-time file integrity finding. I traced the finding back to a controlled configuration change by matching the endpoint, exact file path, and full SHA-256 value.
+
+| Environment | Role |
+| --- | --- |
+| Kali Linux with VirtualBox | VM host and dashboard access |
+| `SOC01`, Ubuntu Server 24.04 LTS | Wazuh 5.0.0 manager, indexer, and dashboard |
+| `LNX01`, Ubuntu Server 24.04.5 LTS | Wazuh 5.0.0 agent and monitored endpoint |
+| VirtualBox host-only network | Private communication among the Kali host and both VMs |
+
+## Deploying the stack and enrolling the endpoint
+
+The Wazuh manager, indexer, and dashboard were running on `SOC01`. To reach the dashboard from Kali, I transferred the dashboard’s public CA certificate over the host-only interface and compared the file’s SHA-256 on both systems before importing it. I stopped the temporary file server after the transfer. The dashboard initially showed zero registered agents. After setup, it showed `LNX01` as active with agent ID `001`. I revoked the used enrollment token and captured its status. Wazuh services (https://yanissnow.github.io/assets/evidence/snowcorp-soc/S01-SOC01-Wazuh-Services.webp) · Active agent (https://yanissnow.github.io/assets/evidence/snowcorp-soc/S04-LNX01-Active.webp) · Revoked token (https://yanissnow.github.io/assets/evidence/snowcorp-soc/S05-Enrollment-Token-Revoked.webp)
+
+## Testing the detection
+
+I configured real-time monitoring for `/opt/snowcorp-soc`, then verified that the baseline scan completed. During startup, the agent logged a clock difference against the manager. Before testing, I checked both guests in UTC and confirmed that each showed active NTP and a synchronized clock. I then changed a test setting in `service.conf` from `maintenance=false` to `maintenance=true` and recorded the SHA-256 values before and after. Clock check (https://yanissnow.github.io/assets/evidence/snowcorp-soc/S07-Both-VM-Clocks-Synchronized.webp) · Controlled file change (https://yanissnow.github.io/assets/evidence/snowcorp-soc/S08-Controlled-File-Change.webp)
+
+## Investigating the finding
+
+Wazuh showed a medium-severity modification for `/opt/snowcorp-soc/service.conf` from `LNX01`. The file size decreased from 18 to 17 bytes. I matched the finding’s SHA-256 to the terminal’s post-change value and closed the test as authorized activity. Wazuh mapped the rule to MITRE ATT&CK T1565.001, Stored Data Manipulation. The incident report (https://yanissnow.github.io/projects/snowcorp-soc/#analyst-report) records the event timestamps and both file hashes. Finding hash (https://yanissnow.github.io/assets/evidence/snowcorp-soc/S10-Finding-File-Hash.webp) · Endpoint and path (https://yanissnow.github.io/assets/evidence/snowcorp-soc/S11-Finding-Endpoint-and-Path.webp) · Severity and rule (https://yanissnow.github.io/assets/evidence/snowcorp-soc/S12-Finding-Severity-and-Rule-Mapping.webp)
+
+## Troubleshooting during deployment
+
+| Symptom | Recovery |
+| --- | --- |
+| Installer printed to the console and the script file was missing. | Saved the installer explicitly, reran it from its saved path, and checked the services. |
+| SSH transfer was refused and later rejected at authentication. | Confirmed the listener after installing SSH. Used a temporary host-only transfer for the public CA and verified its checksum. |
+| The certificate was missing from the transfer directory. | Corrected a `cd`/`cp` typo and verified that the download returned HTTP 200. |
+| Wazuh agent service could not be enabled. | Installed the agent package, enabled the service, and verified the endpoint in the dashboard. |
+
+The work journal (https://yanissnow.github.io/assets/downloads/snowcorp-soc/SnowCorp-SOC-Lab-Work-Journal.txt) records the sequence. The screenshot index (https://yanissnow.github.io/assets/downloads/snowcorp-soc/Evidence-Index.txt) includes the failure and recovery captures.

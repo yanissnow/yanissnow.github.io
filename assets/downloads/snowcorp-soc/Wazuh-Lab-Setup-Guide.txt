@@ -1,0 +1,44 @@
+# Reproducing the lab
+
+Use two Ubuntu Server VMs on a VirtualBox host. Keep each VM’s existing NAT adapter for package downloads. Attach both guests to the same host-only network for lab traffic. The table uses example addresses on a VirtualBox host-only subnet.
+
+| System | Role | Host-only IPv4 |
+| --- | --- | --- |
+| Kali host | VirtualBox console and web browser | `192.168.56.1/24` |
+| `SOC01` | Wazuh 5.0.0 manager, indexer, and dashboard | `192.168.56.10/24` |
+| `LNX01` | Ubuntu 24.04.5 LTS endpoint | `192.168.56.20/24` |
+
+## Deploy and enroll
+
+1. Follow the Wazuh quickstart on `SOC01`. Use the manager’s host-only address as the agent certificate address and confirm the three Wazuh services start. [Wazuh quickstart](https://documentation.wazuh.com/5.0/quickstart.html)
+2. Use the dashboard CA exported by `SOC01`. Verify the destination copy against the source SHA-256 before importing the CA into the Kali browser. [Dashboard certificates](https://documentation.wazuh.com/5.0/user-manual/wazuh-dashboard/certificates.html)
+3. Open **Agents management → Summary → Deploy new agent**. Select the **DEB amd64** package, `192.168.56.10`, and the agent name `LNX01`. Create a new short-lived token for this deployment. Execute the wizard’s install commands on `LNX01`, then start the service and verify **Active**. [Wazuh agent deployment](https://documentation.wazuh.com/5.0/installation-guide/wazuh-agent/index.html)
+
+## Run the detection test
+
+On `LNX01`, create the baseline file. This is a dedicated test directory.
+
+```bash
+sudo mkdir -p /opt/snowcorp-soc
+printf 'maintenance=false\n' | sudo tee /opt/snowcorp-soc/service.conf
+```
+
+Add the monitoring entry (https://yanissnow.github.io/assets/downloads/snowcorp-soc/fim-directories.xml) inside the existing `<syscheck>` section of `/var/ossec/etc/ossec.conf` if it is absent. Validate the configuration and restart the agent. Wait for the real-time monitoring startup line in the most recent log output. [File integrity monitoring settings](https://documentation.wazuh.com/5.0/user-manual/capabilities/file-integrity/basic-settings.html)
+
+```bash
+sudo /var/ossec/bin/wazuh-syscheckd -t && sudo systemctl restart wazuh-agent
+sudo tail -n 30 /var/ossec/logs/ossec.log
+```
+
+Record the initial hash, make the controlled change, then record the new hash.
+
+```bash
+hostname
+date -u -Is
+cat /opt/snowcorp-soc/service.conf
+sha256sum /opt/snowcorp-soc/service.conf
+printf 'maintenance=true\n' | sudo tee /opt/snowcorp-soc/service.conf
+sha256sum /opt/snowcorp-soc/service.conf
+```
+
+In Wazuh, open **Endpoint security → File Integrity Monitoring → Findings**. Open the modification to `/opt/snowcorp-soc/service.conf` from `LNX01`. Compare the finding’s `file.hash.sha256` to the post-change hash from the terminal. [File integrity monitoring findings](https://documentation.wazuh.com/5.0/user-manual/capabilities/file-integrity/)

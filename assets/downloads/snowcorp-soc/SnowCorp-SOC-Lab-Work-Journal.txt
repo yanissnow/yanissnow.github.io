@@ -1,0 +1,30 @@
+# SnowCorp SOC Lab work journal
+
+Evidence IDs link to the screenshot index (https://yanissnow.github.io/assets/downloads/snowcorp-soc/Evidence-Index.txt). Dates in the journal use Eastern Standard Time. Terminal and Wazuh event fields that use UTC are identified explicitly.
+
+## December 16, 2026 · Server and dashboard
+
+| Observation | Action and result | Evidence |
+| --- | --- | --- |
+| Adapter 2 could not be selected during initial setup. | Reordered the sequence to install Ubuntu with NAT, power off `SOC01`, and configure the host-only adapter. Later requests to `the manager host-only address` verified host-only connectivity. The original VirtualBox UI state was reported in chat. | R02, S02 |
+| The Wazuh installer printed to the terminal. Bash reported the installer file was missing. | Saved the official installer with `curl --output` and ran it from the saved path. The manager, indexer, and dashboard all started. | F01, S01 |
+| Kali’s first certificate copy failed with `Connection refused` on port 22. | Installed OpenSSH Server on `SOC01` and confirmed the next connection reached the SSH host-key prompt. | F02, R01 |
+| SSH password authentication returned `Permission denied`. | Switched to a temporary HTTP transfer of the public dashboard CA over the host-only network. The cause of the SSH authentication rejection remained unverified. | F03, R02 |
+| A `cd`/`cp` typo left the temporary folder empty. | Copied the public certificate into the folder, retried, verified HTTP 200 and matching SHA-256 checksums, and stopped the server. | F04, R02, S02 |
+| The dashboard opened in Kali. | Signed in and captured the Overview page before any endpoints were registered. | S02, S03 |
+
+## December 16–17, 2026 · Linux agent
+
+| Observation | Action and result | Evidence |
+| --- | --- | --- |
+| `LNX01` reached `SOC01` with two ping replies and zero packet loss. Enabling the agent failed because `wazuh-agent.service` did not exist. | Installed the Wazuh DEB amd64 package, enabled the service, and verified `LNX01` as active in Wazuh. | F05, S04 |
+| The install capture contained an enrollment credential. | Revoked the used token after the agent enrolled and captured the token status separately. The sanitized evidence set uses the agent list and revocation screen. | S04, S05 |
+
+## December 17, 2026 · Detection and triage
+
+| Observation | Action and result | Evidence |
+| --- | --- | --- |
+| The Wazuh agent started real-time monitoring and logged a 27,417-second clock discrepancy. | Compared current UTC readings and NTP status. Both VMs showed synchronized clocks and active NTP by the follow-up. The origin of the earlier discrepancy remained unverified. | S06, S07 |
+| The test file changed from `maintenance=false` to `maintenance=true`. | Captured the terminal output before and after the write, including distinct SHA-256 hashes. | S08 |
+| Wazuh reported a medium-severity file modification. | Matched the file path and final SHA-256 to the terminal evidence. Classified the finding as an authorized lab change. | S09–S12 |
+| The existing Windows VM was on a separate PC that was erased. | Completed the lab with `LNX01`. The successful Kali inventory captured only `LNX01` and `SOC01`. | S13 |

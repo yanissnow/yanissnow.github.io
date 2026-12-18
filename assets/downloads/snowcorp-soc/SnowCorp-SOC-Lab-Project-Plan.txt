@@ -1,0 +1,13 @@
+# SnowCorp SOC Lab project plan
+
+The objective was to validate the full detection workflow on an owned virtual endpoint. Success required a healthy manager, an active agent, a reproducible file modification, and a finding that could be traced to the local test using its SHA-256 hash.
+
+| Session | Date (EST) | Work completed | Acceptance evidence |
+| --- | --- | --- | --- |
+| 1. Build the SOC server | Dec 16, 2026 | Install the Wazuh all-in-one stack on `SOC01` and verify its three services. | S01 (https://yanissnow.github.io/assets/evidence/snowcorp-soc/S01-SOC01-Wazuh-Services.webp) |
+| 2. Reach the dashboard | Dec 16, 2026 | Recover from SSH and file-transfer failures, verify the public CA, and sign in from Kali. | Evidence index (https://yanissnow.github.io/assets/downloads/snowcorp-soc/Evidence-Index.txt#deployment-and-dashboard) |
+| 3. Enroll the Linux endpoint | Dec 16–17, 2026 | Verify host-only connectivity, install the Wazuh agent, check registration, and revoke the used enrollment token. | S04 (https://yanissnow.github.io/assets/evidence/snowcorp-soc/S04-LNX01-Active.webp), S05 (https://yanissnow.github.io/assets/evidence/snowcorp-soc/S05-Enrollment-Token-Revoked.webp) |
+| 4. Configure and test detection | Dec 17, 2026 | Start real-time file integrity monitoring, check the clocks, and modify the monitored test file. | S08 (https://yanissnow.github.io/assets/evidence/snowcorp-soc/S08-Controlled-File-Change.webp) |
+| 5. Investigate the finding | Dec 17, 2026 | Correlate the file path, agent, event time, and SHA-256 and record the disposition. | Incident report (https://yanissnow.github.io/projects/snowcorp-soc/#analyst-report) |
+
+The initial plan included a Windows endpoint if the previous lab VM was available. That VM was on a different PC that was erased. The delivered lab covers the active Linux endpoint and its verified detection workflow.

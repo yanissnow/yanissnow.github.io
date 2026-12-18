@@ -1,0 +1,15 @@
+# CV and interview notes
+
+## Résumé bullet
+
+- Deployed Wazuh 5.0 on Ubuntu in VirtualBox, enrolled a Linux endpoint over a host-only network, and validated real-time file integrity detection by correlating a medium-severity finding with endpoint SHA-256 evidence.
+
+## A short interview answer
+
+“I built a small SOC lab with Wazuh and an Ubuntu endpoint. After enrolling the agent, I monitored a test directory and made a controlled change to a configuration file. Wazuh generated a medium-severity finding. I compared the agent name, file path, and SHA-256 value with the terminal evidence, confirmed it was an authorized test, and wrote a short triage report. During setup I also troubleshot an SSH connection failure and a missing agent service.”
+
+## Follow-up questions
+
+- **How did you tell the error was on the agent side?** The endpoint could ping `SOC01` with zero packet loss. Systemd reported a missing service, so I installed the agent package first and then verified enrollment in Wazuh.
+- **How did you know the alert matched your change?** The finding named `LNX01` and the exact test file. Its SHA-256 matched the value I measured after the write.
+- **Why was the finding closed as expected activity?** I initiated the authorized change in a dedicated test directory. I had the command output, before-and-after hashes, and an alert with matching file and agent details.
